@@ -1,0 +1,47 @@
+[package]
+name = "tray"
+version = "0.1.0"
+edition = "2021"
+description = "System tray manager for daemonized applications"
+authors = ["Tommy Falkowski"]
+license = "MIT"
+
+[[bin]]
+name = "tray"
+path = "src/main.rs"
+
+[dependencies]
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Tray icon and system integration
+tray-icon = "0.21"
+winit = "0.30"
+image = "0.25"
+
+# Configuration
+config = "0.15"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+# Async runtime for status checks
+tokio = { version = "1", features = ["full"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Path expansion and directories
+dirs = "6"
+shellexpand = "3"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Channel for menu events
+crossbeam-channel = "0.5"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+cocoa = "0.26"
+objc = "0.2"

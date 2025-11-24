@@ -1,0 +1,84 @@
+# Tray Service Manager Configuration
+# Place this file at ~/.config/tray/config.toml
+
+[general]
+# Interval in seconds between automatic status checks
+check_interval = 10
+# Whether to show desktop notifications for status changes
+notifications = true
+
+# Service definitions
+# Each service can specify multiple ways to check its status:
+# - status_command: A command that exits 0 if running
+# - pid_file: Path to a PID file (supports $XDG_STATE_HOME and ~)
+# - check_port: TCP port to check for connectivity
+# - process_name: Process name to find with pgrep
+
+[[services]]
+name = "kokorox"
+display_name = "Kokoro TTS"
+stop_command = "pkill -f koko"
+check_port = 3000
+process_name = "koko"
+binary_name = "koko"
+install_url = "https://github.com/WismutHansen/kokorox"
+enabled = true
+
+# Multiple start variants for different server modes
+[[services.start_variants]]
+name = "OpenAI API"
+command = "koko openai --ip 0.0.0.0 --port 3000"
+
+[[services.start_variants]]
+name = "WebSocket"
+command = "koko websocket --ip 0.0.0.0 --port 3000"
+
+[[services]]
+name = "ears"
+display_name = "eaRS Transcription"
+start_command = "ears server start"
+stop_command = "ears server stop"
+pid_file = "$XDG_STATE_HOME/ears/server.pid"
+binary_name = "ears"
+install_url = "https://github.com/byteowlz/eaRS"
+enabled = true
+
+[[services]]
+name = "mmry"
+display_name = "Memory Service"
+start_command = "mmry service start"
+stop_command = "mmry service stop"
+status_command = "mmry service status"
+binary_name = "mmry"
+install_url = "https://github.com/byteowlz/mmry"
+enabled = true
+
+[[services]]
+name = "lst-syncd"
+display_name = "LST Sync Daemon"
+start_command = "lst sync start"
+stop_command = "lst sync stop"
+status_command = "lst sync status"
+process_name = "lst-syncd"
+binary_name = "lst-syncd"
+install_url = "https://github.com/WismutHansen/lst"
+enabled = true
+
+# Example: Custom service with restart command
+# [[services]]
+# name = "myservice"
+# display_name = "My Custom Service"
+# start_command = "myservice --daemon"
+# stop_command = "myservice --stop"
+# restart_command = "myservice --restart"  # Optional: custom restart
+# check_port = 8080
+# enabled = true
+
+# Example: Service with PID file
+# [[services]]
+# name = "another"
+# display_name = "Another Service"
+# start_command = "another start"
+# stop_command = "another stop"
+# pid_file = "~/.local/state/another/pid"
+# enabled = false  # Disabled by default
